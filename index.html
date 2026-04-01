@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nakul@mehta:~$ portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#00ff41;--green2:#00cc33;--green3:#008f11;
+  --green-dim:rgba(0,255,65,0.12);
+  --bg:#000000;--bg2:#030a03;--bg3:#050f05;
+  --text:#c8ffc8;--muted:#4a8c4a;--muted2:#2d5c2d;
+  --border:rgba(0,255,65,0.18);--border2:rgba(0,255,65,0.32);
+  --cyan:#00e5ff;--yellow:#ffd600;--red:#ff4444;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:var(--green3)}
+
+/* SCANLINES */
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.1) 2px,rgba(0,0,0,0.1) 4px);pointer-events:none;z-index:9999}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.65) 100%);pointer-events:none;z-index:9998}
+
+/* CURSOR */
+.cursor{position:fixed;width:16px;height:16px;border:1.5px solid var(--green);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s}
+.cursor::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:3px;height:3px;background:var(--green);border-radius:50%}
+.cursor-t{position:fixed;width:5px;height:5px;background:var(--green);border-radius:50%;pointer-events:none;z-index:99998;opacity:0.45;transform:translate(-50%,-50%);transition:left 0.18s,top 0.18s}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(0,0,0,0.9);border-bottom:1px solid var(--border);padding:0.75rem 2rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(8px)}
+.nav-ps{display:flex;align-items:center;gap:0;font-size:0.82rem;font-weight:500}
+.nu{color:var(--green)}.nh{color:var(--cyan)}.np{color:var(--green2)}.nd{color:var(--text);margin-left:4px}
+.nav-links{display:flex;gap:0.15rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:0.7rem;text-decoration:none;padding:0.28rem 0.7rem;border:1px solid transparent;transition:all 0.2s;letter-spacing:0.04em}
+.nav-links a:hover{color:var(--green);border-color:var(--border);background:var(--green-dim)}
+.nav-links a span{color:var(--green2);margin-right:2px}
+.nav-badge{font-size:0.65rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.ndot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 2s infinite}
+
+/* HERO TERMINAL */
+.hero{min-height:100vh;padding:5rem 1.5rem 3rem;display:flex;align-items:center;justify-content:center;position:relative}
+.t-win{width:100%;max-width:880px;background:var(--bg2);border:1px solid var(--border2);box-shadow:0 0 80px rgba(0,255,65,0.06),inset 0 1px 0 rgba(0,255,65,0.08)}
+.t-bar{background:#080808;border-bottom:1px solid var(--border);padding:0.55rem 1rem;display:flex;align-items:center;gap:0.45rem}
+.td{width:12px;height:12px;border-radius:50%}
+.td.r{background:#ff5f57;box-shadow:0 0 5px #ff5f57}.td.y{background:#febc2e;box-shadow:0 0 5px #febc2e}.td.g{background:#28c840;box-shadow:0 0 5px #28c840}
+.t-ttl{flex:1;text-align:center;font-size:0.7rem;color:var(--muted);letter-spacing:0.04em}
+.t-body{padding:1.75rem 2rem 2rem}
+.tl{font-size:0.86rem;line-height:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;min-height:1.75rem}
+.tc{color:var(--muted);font-size:0.78rem;font-style:italic}
+.t-bl{height:0.5rem}
+.hero-name{font-family:'Fira Code',monospace;font-size:clamp(2rem,5.5vw,4.2rem);font-weight:700;color:var(--green);line-height:1.1;text-shadow:0 0 25px rgba(0,255,65,0.35),0 0 50px rgba(0,255,65,0.12);letter-spacing:-0.02em;animation:glitch 7s infinite}
+.t-str{color:var(--yellow)}.t-key{color:var(--cyan)}.t-val{color:var(--green)}.t-dim{color:var(--muted)}.t-wh{color:#fff}
+.c-blink{display:inline-block;width:10px;height:1.05em;background:var(--green);vertical-align:text-bottom;animation:blink 1s infinite;margin-left:2px}
+.hero-btns{display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap}
+.bt{font-family:'JetBrains Mono',monospace;font-size:0.77rem;padding:0.55rem 1.25rem;border:1px solid var(--border2);background:transparent;color:var(--green);text-decoration:none;letter-spacing:0.05em;transition:all 0.22s;cursor:none;display:inline-flex;align-items:center;gap:5px}
+.bt:hover{background:var(--green-dim);box-shadow:0 0 18px rgba(0,255,65,0.18)}
+.bt.solid{background:var(--green);color:#000;font-weight:700;border-color:var(--green)}
+.bt.solid:hover{box-shadow:0 0 28px rgba(0,255,65,0.45);background:#00ff41}
+
+/* SECTIONS */
+.sec{padding:4rem 2rem}
+.sec-in{max-width:920px;margin:0 auto}
+.sec-hd{display:flex;align-items:center;gap:0.9rem;margin-bottom:2.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.sp{color:var(--green);font-size:0.82rem;font-weight:500;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.sc{color:var(--text);font-size:0.82rem}.sd{color:var(--muted);font-size:0.72rem;margin-left:auto}
+
+/* ABOUT */
+.about{background:var(--bg3)}
+.f-out{background:var(--bg2);border:1px solid var(--border);padding:1.25rem 1.5rem;font-size:0.81rem;line-height:2.1}
+.f-ln{display:flex;gap:1.25rem}
+.f-n{color:var(--muted2);min-width:22px;text-align:right;font-size:0.72rem;user-select:none}
+.f-c{flex:1}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem}
+.ic{background:var(--bg2);border:1px solid var(--border);padding:1.1rem 1.35rem}
+.ich{color:var(--muted);font-size:0.7rem;border-bottom:1px solid var(--border);padding-bottom:0.45rem;margin-bottom:0.8rem;letter-spacing:0.07em}
+.icr{display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;padding:0.2rem 0}
+.icl{color:var(--muted)}.icv{color:var(--green)}
+
+/* SKILLS */
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.sk-bl{background:var(--bg2);padding:1.35rem;transition:background 0.2s}
+.sk-bl:hover{background:var(--bg3)}
+.sk-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.9rem}
+.sk-nm{color:var(--green);font-size:0.78rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase}
+.sk-pid{color:var(--muted2);font-size:0.65rem}
+.sk-its{display:flex;flex-direction:column;gap:0.3rem}
+.sk-it{display:flex;align-items:center;gap:0.65rem;font-size:0.76rem}
+.sk-it::before{content:'├──';color:var(--muted2);font-size:0.7rem;flex-shrink:0}
+.sk-it:last-child::before{content:'└──';color:var(--muted2);font-size:0.7rem}
+.sk-it span{color:var(--text)}.sk-bar{margin-left:auto;display:flex;gap:2px}
+.sd-dot{width:6px;height:6px;background:var(--muted2)}.sd-dot.on{background:var(--green);box-shadow:0 0 4px rgba(0,255,65,0.5)}
+
+/* PROJECTS */
+.pj-sec{background:var(--bg3)}
+.pj-lst{display:flex;flex-direction:column;gap:1.1rem}
+.pj-c{background:var(--bg2);border:1px solid var(--border);padding:1.6rem;position:relative;overflow:hidden;transition:border-color 0.25s,box-shadow 0.25s}
+.pj-c:hover{border-color:var(--green2);box-shadow:0 0 25px rgba(0,255,65,0.06)}
+.pj-c.ft{border-color:rgba(0,255,65,0.3)}
+.pj-c::before{content:attr(data-n);position:absolute;top:1.25rem;right:1.6rem;font-size:3.5rem;font-weight:700;color:rgba(0,255,65,0.04);line-height:1;pointer-events:none}
+.pj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:0.65rem}
+.pj-bdg{font-size:0.62rem;padding:2px 9px;border:1px solid var(--green);color:var(--green);background:var(--green-dim);letter-spacing:0.08em;flex-shrink:0}
+.pj-nm{font-family:'Fira Code',monospace;font-size:1.1rem;font-weight:700;color:var(--green);margin-bottom:0.3rem;text-shadow:0 0 12px rgba(0,255,65,0.18)}
+.pj-dir{color:var(--muted);font-size:0.72rem;margin-bottom:0.8rem}
+.pj-ds{color:var(--text);font-size:0.81rem;line-height:1.85;margin-bottom:1rem}
+.pj-tc{display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:1rem}
+.pt{font-size:0.66rem;padding:2px 8px;border:1px solid var(--muted2);color:var(--muted);background:rgba(0,255,65,0.03)}
+.pj-lk{display:flex;gap:1.1rem}
+.pl{font-size:0.74rem;color:var(--green);text-decoration:none;letter-spacing:0.04em;transition:text-shadow 0.2s}
+.pl:hover{text-shadow:0 0 8px var(--green)}
+.pl.dm{color:var(--muted)}.pl.dm:hover{color:var(--text)}
+
+/* EXPERIENCE */
+.ex-lst{display:flex;flex-direction:column}
+.ex-it{display:grid;grid-template-columns:170px 1fr;gap:0;border-left:1px solid var(--border)}
+.ex-mt{padding:1.35rem 1.35rem 1.35rem 0;border-right:1px solid var(--border);position:relative}
+.ex-mt::after{content:'';position:absolute;right:-5px;top:1.6rem;width:9px;height:9px;border-radius:50%;background:var(--bg2);border:1px solid var(--green)}
+.ex-dt{font-size:0.7rem;color:var(--green2);letter-spacing:0.07em;margin-bottom:0.2rem}
+.ex-tp{font-size:0.65rem;color:var(--muted)}
+.ex-bd{padding:1.35rem}
+.ex-rl{font-family:'Fira Code',monospace;font-size:0.98rem;font-weight:700;color:var(--green);margin-bottom:0.2rem}
+.ex-co{color:var(--muted);font-size:0.77rem;margin-bottom:0.5rem}
+.ex-ds{color:var(--text);font-size:0.78rem;line-height:1.85}
+
+/* CONTACT */
+.ct-sec{background:var(--bg3)}
+.ct-win{max-width:700px;margin:0 auto;background:var(--bg2);border:1px solid var(--border2);box-shadow:0 0 40px rgba(0,255,65,0.05)}
+.ct-bar{background:#080808;border-bottom:1px solid var(--border);padding:0.5rem 1rem;display:flex;align-items:center;gap:0.45rem}
+.ct-bd{padding:1.5rem 2rem 2rem}
+.ctl{display:flex;align-items:baseline;gap:8px;font-size:0.83rem;line-height:2.2;flex-wrap:wrap}
+.ctq{color:var(--cyan)}.cta{color:var(--green)}
+.ct-em{font-family:'Fira Code',monospace;font-size:1.1rem;font-weight:700;color:var(--green);text-decoration:none;text-shadow:0 0 15px rgba(0,255,65,0.25);transition:text-shadow 0.2s}
+.ct-em:hover{text-shadow:0 0 35px rgba(0,255,65,0.55)}
+.s-row{display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:0.4rem}
+.sl{font-size:0.73rem;padding:0.35rem 0.9rem;border:1px solid var(--border);color:var(--muted);text-decoration:none;transition:all 0.2s}
+.sl:hover{border-color:var(--green);color:var(--green);background:var(--green-dim)}
+
+/* FOOTER */
+footer{padding:1.1rem 2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:0.68rem;color:var(--muted);background:var(--bg)}
+footer span.g{color:var(--green)}
+
+/* ANIMATIONS */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes glitch{0%,88%,100%{transform:none;text-shadow:0 0 25px rgba(0,255,65,0.35)}90%{transform:translate(-2px,0);text-shadow:2px 0 var(--cyan),-2px 0 var(--red)}92%{transform:translate(2px,0);text-shadow:-2px 0 var(--cyan),2px 0 var(--red)}94%{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease}
+.reveal.vis{opacity:1;transform:none}
+
+@media(max-width:768px){
+  nav{padding:0.65rem 1rem}.nav-links{display:none}
+  .sec{padding:3rem 1rem}.t-body{padding:1.25rem 1rem 1.5rem}
+  .ag{grid-template-columns:1fr}
+  .ex-it{grid-template-columns:1fr}.ex-mt{border-right:none;padding-bottom:0}.ex-mt::after{display:none}
+  footer{flex-direction:column;gap:0.4rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<canvas id="mx" style="position:fixed;inset:0;opacity:0.04;pointer-events:none;z-index:0"></canvas>
+<div class="cursor" id="cur"></div>
+<div class="cursor-t" id="curt"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-ps">
+    <span class="nu">nakul</span><span class="nu">@</span><span class="nh">mehta</span><span class="nu">:</span><span class="np">~/portfolio</span><span class="nd">$</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about"><span>./</span>about</a></li>
+    <li><a href="#skills"><span>./</span>skills</a></li>
+    <li><a href="#projects"><span>./</span>projects</a></li>
+    <li><a href="#exp"><span>./</span>experience</a></li>
+    <li><a href="#contact"><span>./</span>contact</a></li>
+  </ul>
+  <div class="nav-badge"><div class="ndot"></div>ONLINE</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="t-win reveal vis">
+    <div class="t-bar">
+      <div class="td r"></div><div class="td y"></div><div class="td g"></div>
+      <div class="t-ttl">bash — nakul@mehta:~/portfolio — 128×42</div>
+    </div>
+    <div class="t-body">
+      <div class="tl tc"># Initializing developer profile... done</div>
+      <div class="t-bl"></div>
+      <div class="tl">
+        <span class="nu">nakul</span><span class="nu">@</span><span class="nh">mehta</span><span class="nu">:</span><span class="np">~</span><span class="nd">$</span>
+        <span class="t-wh">cat profile.json</span>
+      </div>
+      <div class="t-bl"></div>
+      <div style="padding-left:0.75rem">
+        <div class="tl"><span class="t-dim">{</span></div>
+        <div class="tl" style="padding-left:1.5rem">
+          <span class="t-key">"name"</span><span class="t-dim">:</span>
+          <div class="hero-name" id="hn">&nbsp;</div><span class="c-blink" id="hnc"></span>
+        </div>
+        <div class="tl" style="padding-left:1.5rem"><span class="t-key">"role"</span><span class="t-dim">:</span><span class="t-str" id="r1" style="opacity:0">"Full Stack Developer"</span></div>
+        <div class="tl" style="padding-left:1.5rem"><span class="t-key">"location"</span><span class="t-dim">:</span><span class="t-str" id="r2" style="opacity:0">"Surat, Gujarat, India"</span></div>
+        <div class="tl" style="padding-left:1.5rem"><span class="t-key">"stack"</span><span class="t-dim">:</span><span class="t-dim" id="r3" style="opacity:0">["React","Next.js","PHP","Node.js","MySQL"]</span></div>
+        <div class="tl" style="padding-left:1.5rem"><span class="t-key">"status"</span><span class="t-dim">:</span><span class="t-val" id="r4" style="opacity:0">"open_to_work"</span></div>
+        <div class="tl"><span class="t-dim" id="r5" style="opacity:0">}</span></div>
+      </div>
+      <div class="t-bl"></div>
+      <div class="tl" id="r6" style="opacity:0">
+        <span class="nu">nakul</span><span class="nu">@</span><span class="nh">mehta</span><span class="nu">:</span><span class="np">~</span><span class="nd">$</span>
+        <span class="t-wh">./run --portfolio</span>
+      </div>
+      <div class="tl t-val" id="r7" style="opacity:0">✓ Loaded 20+ projects &nbsp;|&nbsp; ✓ 3+ yrs exp &nbsp;|&nbsp; ✓ 15+ clients &nbsp;|&nbsp; ✓ Available now</div>
+      <div class="t-bl"></div>
+      <div id="r8" style="opacity:0">
+        <div class="hero-btns">
+          <a href="#projects" class="bt solid">$ explore --work</a>
+          <a href="#contact" class="bt">$ ping --me</a>
+          <a href="#" class="bt">$ wget resume.pdf</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="sec-in">
+    <div class="sec-hd reveal">
+      <div class="sp"><span class="nu">nakul</span><span>@</span><span class="nh">mehta</span><span>:</span><span class="np">~/about</span><span class="nd">$</span></div>
+      <span class="sc">cat README.md</span>
+      <span class="sd"># about.section</span>
+    </div>
+    <div class="f-out reveal">
+      <div class="f-ln"><span class="f-n">1</span><span class="f-c tc">## About Nakul Mehta</span></div>
+      <div class="f-ln"><span class="f-n">2</span><span class="f-c"></span></div>
+      <div class="f-ln"><span class="f-n">3</span><span class="f-c t-wh">Hi! I'm a <span class="t-val">Full Stack Developer</span> based in <span class="t-str">Surat, Gujarat</span>.</span></div>
+      <div class="f-ln"><span class="f-n">4</span><span class="f-c t-wh">I build fast, scalable web applications — clean UIs to</span></div>
+      <div class="f-ln"><span class="f-n">5</span><span class="f-c t-wh">robust backend systems. I care about <span class="t-val">code quality</span>,</span></div>
+      <div class="f-ln"><span class="f-n">6</span><span class="f-c t-wh">performance, and shipping things that <span style="color:var(--cyan)">actually work</span>.</span></div>
+      <div class="f-ln"><span class="f-n">7</span><span class="f-c"></span></div>
+      <div class="f-ln"><span class="f-n">8</span><span class="f-c t-wh">Stack: <span class="t-key">React/Next.js</span> frontend · <span class="t-key">Node.js & PHP/Laravel</span> backend</span></div>
+      <div class="f-ln"><span class="f-n">9</span><span class="f-c t-wh">Data: <span class="t-str">MySQL · MongoDB · PostgreSQL · Redis</span></span></div>
+      <div class="f-ln"><span class="f-n">10</span><span class="f-c"></span></div>
+      <div class="f-ln"><span class="f-n">11</span><span class="f-c tc">&lt;!-- always learning · open source contributor · fast shipper --&gt;</span></div>
+    </div>
+    <div class="ag reveal">
+      <div class="ic">
+        <div class="ich">// system_info</div>
+        <div class="icr"><span class="icl">name:</span><span class="icv">Nakul Mehta</span></div>
+        <div class="icr"><span class="icl">location:</span><span class="icv">Surat, India</span></div>
+        <div class="icr"><span class="icl">role:</span><span class="icv">Full Stack Dev</span></div>
+        <div class="icr"><span class="icl">experience:</span><span class="icv">3+ years</span></div>
+        <div class="icr"><span class="icl">availability:</span><span class="icv" style="color:var(--green)">● open_to_work</span></div>
+      </div>
+      <div class="ic">
+        <div class="ich">// stats</div>
+        <div class="icr"><span class="icl">projects_shipped:</span><span class="icv">20+</span></div>
+        <div class="icr"><span class="icl">clients:</span><span class="icv">15+</span></div>
+        <div class="icr"><span class="icl">git_commits:</span><span class="icv">1800+</span></div>
+        <div class="icr"><span class="icl">uptime:</span><span class="icv">99.9%</span></div>
+        <div class="icr"><span class="icl">coffee/day:</span><span class="icv">3</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="sec-in">
+    <div class="sec-hd reveal">
+      <div class="sp"><span class="nu">nakul</span><span>@</span><span class="nh">mehta</span><span>:</span><span class="np">~/skills</span><span class="nd">$</span></div>
+      <span class="sc">ps aux --tech-stack</span>
+      <span class="sd"># processes.running</span>
+    </div>
+    <div class="sk-grid reveal">
+      <div class="sk-bl">
+        <div class="sk-hd"><span class="sk-nm">Frontend</span><span class="sk-pid">PID:1001</span></div>
+        <div class="sk-its">
+          <div class="sk-it"><span>React.js</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div></div></div>
+          <div class="sk-it"><span>Next.js</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div></div></div>
+          <div class="sk-it"><span>TypeScript</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div></div></div>
+          <div class="sk-it"><span>Tailwind CSS</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div></div></div>
+          <div class="sk-it"><span>Redux/Zustand</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div></div></div>
+        </div>
+      </div>
+      <div class="sk-bl">
+        <div class="sk-hd"><span class="sk-nm">Backend</span><span class="sk-pid">PID:1002</span></div>
+        <div class="sk-its">
+          <div class="sk-it"><span>PHP / Laravel</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div></div></div>
+          <div class="sk-it"><span>Node.js</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div></div></div>
+          <div class="sk-it"><span>Express.js</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div></div></div>
+          <div class="sk-it"><span>REST APIs</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div></div></div>
+          <div class="sk-it"><span>GraphQL</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div><div class="sd-dot"></div></div></div>
+        </div>
+      </div>
+      <div class="sk-bl">
+        <div class="sk-hd"><span class="sk-nm">Database</span><span class="sk-pid">PID:1003</span></div>
+        <div class="sk-its">
+          <div class="sk-it"><span>MySQL</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div></div></div>
+          <div class="sk-it"><span>MongoDB</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div></div></div>
+          <div class="sk-it"><span>PostgreSQL</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div></div></div>
+          <div class="sk-it"><span>Redis</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div><div class="sd-dot"></div></div></div>
+          <div class="sk-it"><span>Prisma ORM</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div></div></div>
+        </div>
+      </div>
+      <div class="sk-bl">
+        <div class="sk-hd"><span class="sk-nm">DevOps</span><span class="sk-pid">PID:1004</span></div>
+        <div class="sk-its">
+          <div class="sk-it"><span>Git / GitHub</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div></div></div>
+          <div class="sk-it"><span>Docker</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div></div></div>
+          <div class="sk-it"><span>Linux / Bash</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div></div></div>
+          <div class="sk-it"><span>AWS / Vercel</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div><div class="sd-dot"></div></div></div>
+          <div class="sk-it"><span>CI/CD</span><div class="sk-bar"><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot on"></div><div class="sd-dot"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec pj-sec" id="projects">
+  <div class="sec-in">
+    <div class="sec-hd reveal">
+      <div class="sp"><span class="nu">nakul</span><span>@</span><span class="nh">mehta</span><span>:</span><span class="np">~/projects</span><span class="nd">$</span></div>
+      <span class="sc">ls -la --sort=date</span>
+      <span class="sd"># 3 entries found</span>
+    </div>
+    <div class="pj-lst">
+      <div class="pj-c ft reveal" data-n="01">
+        <div class="pj-top">
+          <div>
+            <div class="pj-nm">DevConnect Platform</div>
+            <div class="pj-dir">~/projects/devconnect &nbsp;·&nbsp; <span style="color:var(--green2)">full-stack · react + node</span></div>
+          </div>
+          <span class="pj-bdg">FEATURED</span>
+        </div>
+        <p class="pj-ds">A real-time developer networking platform with live chat, collaboration rooms, and code snippet sharing. Handles 500+ concurrent WebSocket connections with sub-100ms latency. Includes JWT auth, GitHub OAuth, and user profiles.</p>
+        <div class="pj-tc"><span class="pt">React</span><span class="pt">Node.js</span><span class="pt">Socket.io</span><span class="pt">MongoDB</span><span class="pt">Redis</span><span class="pt">JWT</span></div>
+        <div class="pj-lk"><a href="#" class="pl">$ open --live ↗</a><a href="#" class="pl dm">$ git clone ↗</a></div>
+      </div>
+      <div class="pj-c reveal" data-n="02">
+        <div class="pj-top">
+          <div>
+            <div class="pj-nm">E-Commerce CMS & Dashboard</div>
+            <div class="pj-dir">~/projects/ecom-cms &nbsp;·&nbsp; <span style="color:var(--green2)">php/laravel + react</span></div>
+          </div>
+        </div>
+        <p class="pj-ds">Full-featured e-commerce admin panel with PHP/Laravel backend and Next.js frontend. Real-time sales analytics, inventory management, automated PDF reporting. Reduced client's manual work by 70%.</p>
+        <div class="pj-tc"><span class="pt">Next.js</span><span class="pt">PHP</span><span class="pt">Laravel</span><span class="pt">MySQL</span><span class="pt">Chart.js</span><span class="pt">REST API</span></div>
+        <div class="pj-lk"><a href="#" class="pl">$ open --live ↗</a><a href="#" class="pl dm">$ git clone ↗</a></div>
+      </div>
+      <div class="pj-c reveal" data-n="03">
+        <div class="pj-top">
+          <div>
+            <div class="pj-nm">AI Resume Builder</div>
+            <div class="pj-dir">~/projects/ai-resume &nbsp;·&nbsp; <span style="color:var(--green2)">saas · react + openai</span></div>
+          </div>
+        </div>
+        <p class="pj-ds">AI-powered SaaS tool that analyzes job descriptions and tailors resume content. Integrated OpenAI API for keyword optimization and ATS score. Users export polished PDFs in seconds. 200+ active users.</p>
+        <div class="pj-tc"><span class="pt">React</span><span class="pt">Node.js</span><span class="pt">OpenAI API</span><span class="pt">Tailwind</span><span class="pt">PostgreSQL</span></div>
+        <div class="pj-lk"><a href="#" class="pl">$ open --live ↗</a><a href="#" class="pl dm">$ git clone ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="exp">
+  <div class="sec-in">
+    <div class="sec-hd reveal">
+      <div class="sp"><span class="nu">nakul</span><span>@</span><span class="nh">mehta</span><span>:</span><span class="np">~/exp</span><span class="nd">$</span></div>
+      <span class="sc">history --work-log</span>
+      <span class="sd"># 3 records</span>
+    </div>
+    <div class="ex-lst reveal">
+      <div class="ex-it">
+        <div class="ex-mt"><div class="ex-dt">2023 – Present</div><div class="ex-tp">freelance</div></div>
+        <div class="ex-bd">
+          <div class="ex-rl">Full Stack Developer</div>
+          <div class="ex-co">Freelance / Remote &nbsp;·&nbsp; Surat</div>
+          <div class="ex-ds">Building end-to-end web apps — React/Next.js frontends, PHP/Laravel & Node.js backends, MySQL/MongoDB databases. Delivered 12+ projects with high client retention and repeat business.</div>
+        </div>
+      </div>
+      <div class="ex-it">
+        <div class="ex-mt"><div class="ex-dt">2022 – 2023</div><div class="ex-tp">internship</div></div>
+        <div class="ex-bd">
+          <div class="ex-rl">Frontend Developer Intern</div>
+          <div class="ex-co">Tech Startup &nbsp;·&nbsp; Surat, Gujarat</div>
+          <div class="ex-ds">Developed React admin dashboards and customer-facing apps. Improved LCP by 40% with code splitting and lazy loading. Worked in Agile sprints with daily standups and code reviews.</div>
+        </div>
+      </div>
+      <div class="ex-it">
+        <div class="ex-mt"><div class="ex-dt">2021 – 2022</div><div class="ex-tp">full-time</div></div>
+        <div class="ex-bd">
+          <div class="ex-rl">Junior Web Developer</div>
+          <div class="ex-co">Digital Agency &nbsp;·&nbsp; Gujarat</div>
+          <div class="ex-ds">Built responsive client websites with HTML/CSS/JS and PHP. Translated Figma designs to pixel-perfect layouts. Maintained PHP CMS and WordPress projects for 20+ clients.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec ct-sec" id="contact">
+  <div class="sec-in">
+    <div class="sec-hd reveal" style="max-width:700px;margin:0 auto 2rem">
+      <div class="sp"><span class="nu">nakul</span><span>@</span><span class="nh">mehta</span><span>:</span><span class="np">~</span><span class="nd">$</span></div>
+      <span class="sc">ssh contact@nakulmehta.dev</span>
+    </div>
+    <div class="ct-win reveal">
+      <div class="ct-bar">
+        <div class="td r"></div><div class="td y"></div><div class="td g"></div>
+        <span style="font-size:0.68rem;color:var(--muted);margin-left:0.5rem">ssh — nakulmehta.dev — connection established</span>
+      </div>
+      <div class="ct-bd">
+        <div class="ctl"><span class="tc"># Ready to collaborate. Let's build something great.</span></div>
+        <div class="ctl"><span class="ctq">Have a project?</span><span class="cta">→ Yes, let's work</span></div>
+        <div class="ctl"><span class="ctq">Looking for a dev?</span><span class="cta">→ Available now</span></div>
+        <div class="ctl"><span class="ctq">Mail:</span><a href="mailto:nakulmehta@email.com" class="ct-em">nakulmehta@email.com</a></div>
+        <div style="height:0.6rem"></div>
+        <div class="ctl"><span class="tc"># Connect on:</span></div>
+        <div class="s-row">
+          <a href="#" class="sl">GitHub ↗</a>
+          <a href="#" class="sl">LinkedIn ↗</a>
+          <a href="#" class="sl">Twitter ↗</a>
+          <a href="#" class="sl">Resume.pdf ↓</a>
+        </div>
+        <div style="height:0.6rem"></div>
+        <div class="ctl">
+          <span class="nu">nakul</span><span style="color:var(--muted)">@</span><span class="nh">mehta</span><span style="color:var(--muted)">:</span><span class="np">~</span><span class="nd">$</span>
+          <span class="c-blink"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><span class="g">nakul</span><span style="color:var(--muted)">@</span><span style="color:var(--cyan)">mehta</span><span style="color:var(--muted)">:</span><span style="color:var(--green2)">~/portfolio</span> <span class="g">$</span> <span style="animation:blink 1s infinite;display:inline-block;color:var(--green)">█</span></span>
+  <span>© 2025 <span class="g">Nakul Mehta</span> · Surat, India · Built from scratch</span>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curt=document.getElementById('curt');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+(function ani(){tx+=(mx-tx)*0.16;ty+=(my-ty)*0.16;curt.style.left=tx+'px';curt.style.top=ty+'px';requestAnimationFrame(ani)})();
+document.querySelectorAll('a,.bt').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.style.transform='translate(-50%,-50%) scale(1.8)');
+  el.addEventListener('mouseleave',()=>cur.style.transform='translate(-50%,-50%) scale(1)');
+});
+
+// Matrix rain
+const canvas=document.getElementById('mx'),ctx=canvas.getContext('2d');
+function rsz(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}rsz();window.addEventListener('resize',rsz);
+const chars='アイウエオカキクケコ01ABCDEF<>{}[]/\\|01';
+const cols=Math.floor(window.innerWidth/16);
+const drops=Array(cols).fill(1);
+function draw(){
+  ctx.fillStyle='rgba(0,0,0,0.06)';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#00ff41';ctx.font='13px JetBrains Mono,monospace';
+  drops.forEach((y,i)=>{
+    ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*16,y*16);
+    if(y*16>canvas.height&&Math.random()>0.975)drops[i]=0;
+    drops[i]++;
+  });
+}
+setInterval(draw,60);
+
+// Typewriter hero
+const nameTarget='"Nakul Mehta"';
+const hn=document.getElementById('hn'),hnc=document.getElementById('hnc');
+let ni=0;
+function typeN(){
+  if(ni<=nameTarget.length){
+    hn.textContent=nameTarget.slice(0,ni);ni++;
+    setTimeout(typeN,75);
+  } else {
+    hnc.style.display='none';
+    const seq=[['r1',180],['r2',320],['r3',460],['r4',580],['r5',680],['r6',850],['r7',1050],['r8',1200]];
+    seq.forEach(([id,d])=>setTimeout(()=>{const el=document.getElementById(id);if(el){el.style.opacity='1';el.style.transition='opacity 0.38s'}},d));
+  }
+}
+setTimeout(typeN,700);
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*70);obs.unobserve(e.target)}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
